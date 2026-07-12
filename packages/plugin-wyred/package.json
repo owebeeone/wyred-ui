@@ -1,0 +1,17 @@
+{
+  "name": "@wyredjs/plugin-wyred",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@wyredjs/artifacts": "file:../artifacts"
+  },
+  "peerDependencies": {
+    "@grythjs/plugin-api": "*",
+    "@owebeeone/grip-react": "*",
+    "react": "*"
+  }
+}

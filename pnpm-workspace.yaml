@@ -1,0 +1,23 @@
+packages:
+  - packages/*
+  - app
+  # gwz sibling members (outside the pnpm root) — declared as workspace
+  # packages so `workspace:*` resolves the singletons from ANY depth (the
+  # gryth-ui house pattern: a relative `file:` override resolves relative to
+  # the DEPENDENT package and breaks once nesting varies).
+  - ../gryth-ui/packages/plugin-api
+  - ../gryth-ui/packages/desktop
+  - ../grip-core
+  - ../grip-react
+
+# Singletons — one GripRegistry, one grip-react, one plugin-api per app
+# (GrythWyredUiDesignPlan §3.1). Force every resolution (including
+# auto-installed peers) onto the gwz member checkouts, never the registry.
+overrides:
+  "@owebeeone/grip-core": "workspace:*"
+  "@owebeeone/grip-react": "workspace:*"
+  "@grythjs/plugin-api": "workspace:*"
+
+# esbuild's postinstall links the platform binary vite/vitest run on.
+onlyBuiltDependencies:
+  - esbuild

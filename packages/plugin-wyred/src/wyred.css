@@ -1,0 +1,272 @@
+/* @wyredjs/plugin-wyred — view styles. Follows the gryth-ui house pattern
+   (per-plugin css imported by index.ts): themed via the desktop's CSS
+   variables (--bg/--panel/--win/--text/--accent, see desktop/themes.ts) and
+   currentColor mixes, so every preset — light or dark — flows through with
+   no per-theme rules. Status colors (#3fb950 / #f85149 / #d29922) are the
+   house mid-luminance set (vm.css precedent), legible on both schemes. */
+
+/* ---------------------------------------------------------------- census */
+
+.wyred-census {
+  height: 100%;
+  overflow: auto;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+.wyred-census-empty { justify-content: center; }
+.wyred-census-loading { opacity: 0.6; font-style: italic; }
+.wyred-census-none {
+  opacity: 0.8;
+  font-style: italic;
+  padding: 0.4rem 0.2rem;
+}
+
+/* per-tree status line */
+.wyred-trees {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 8px;
+  padding: 0.4rem 0.5rem;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+.wyred-trees-rows { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.wyred-tree-row { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.wyred-tree-status {
+  flex: none;
+  font-size: 0.78em;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  opacity: 0.85;
+}
+.wyred-tree-status.is-ready { color: #3fb950; border-color: color-mix(in srgb, #3fb950 55%, transparent); }
+.wyred-tree-status.is-loading { color: #d29922; border-color: color-mix(in srgb, #d29922 55%, transparent); }
+.wyred-tree-status.is-error { color: #f85149; border-color: color-mix(in srgb, #f85149 55%, transparent); }
+.wyred-tree-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+.wyred-tree-error {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f85149;
+  font-size: 0.85em;
+}
+.wyred-watch { flex: none; color: #3fb950; font-size: 0.78em; opacity: 0.9; }
+.wyred-badge-local {
+  flex: none;
+  font-size: 0.72em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+}
+.wyred-reload, .wyred-repick {
+  flex: none;
+  font: inherit;
+  font-size: 0.85em;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
+}
+.wyred-reload:hover:not(:disabled), .wyred-repick:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.wyred-reload:disabled { opacity: 0.3; cursor: default; }
+
+/* the loud collision banner */
+.wyred-collisions {
+  border: 1px solid color-mix(in srgb, #f85149 60%, transparent);
+  background: color-mix(in srgb, #f85149 14%, transparent);
+  color: #f85149;
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+}
+
+/* the matrix */
+.wyred-matrix-wrap { display: flex; flex-direction: column; gap: 0.3rem; min-height: 0; }
+.wyred-matrix-summary { opacity: 0.7; font-size: 0.9em; }
+.wyred-matrix-asof { opacity: 0.7; font-size: 0.9em; }
+.wyred-matrix-scroll { overflow: auto; min-height: 0; }
+.wyred-matrix { border-collapse: collapse; white-space: nowrap; }
+.wyred-matrix th, .wyred-matrix td {
+  padding: 0.2rem 0.45rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  text-align: center;
+}
+.wyred-matrix thead th {
+  position: sticky;
+  top: 0;
+  background: var(--win, Canvas);
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+.wyred-matrix .wyred-col-stem, .wyred-matrix .wyred-stem { text-align: left; }
+.wyred-matrix .wyred-col-extras, .wyred-matrix .wyred-extras { text-align: left; }
+.wyred-row:hover > th, .wyred-row:hover > td { background: color-mix(in srgb, currentColor 6%, transparent); }
+.wyred-stem {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+.wyred-tree-cell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+.wyred-tree-cell .wyred-badge-local { margin-left: 0.35rem; }
+.wyred-extras {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8em;
+  opacity: 0.65;
+  max-width: 18rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wyred-cell { min-width: 2.4rem; }
+.wyred-cell-ok { color: #3fb950; }
+.wyred-cell-loading { opacity: 0.35; }
+.wyred-cell-absent { /* absence renders as absence: a blank cell */ }
+.wyred-cell-bad { background: color-mix(in srgb, #f85149 16%, transparent); padding: 0; }
+.wyred-cell-bad-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #f85149;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.2rem 0.45rem;
+  cursor: pointer;
+}
+.wyred-cell-bad-btn:hover { background: color-mix(in srgb, #f85149 22%, transparent); }
+
+/* the in-window add-tree affordance */
+.wyred-addtree { margin-top: auto; }
+.wyred-addtree > summary { cursor: pointer; opacity: 0.7; font-size: 0.9em; }
+
+/* ------------------------------------------------------------ set picker */
+
+.wyred-picker { display: flex; flex-direction: column; gap: 0.5rem; }
+.wyred-picker-empty {
+  align-self: center;
+  max-width: 34rem;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+.wyred-picker-inline { padding-top: 0.5rem; }
+.wyred-picker-lede h2 { margin: 0 0 0.4rem; font-size: 1.1em; }
+.wyred-picker-lede p { margin: 0 0 0.4rem; opacity: 0.8; line-height: 1.5; }
+.wyred-picker-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.wyred-picker-url {
+  flex: 1;
+  min-width: 14rem;
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+}
+.wyred-picker-row button {
+  font: inherit;
+  font-size: 0.9em;
+  color: inherit;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+.wyred-picker-row button:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.wyred-picker-row button:disabled { opacity: 0.4; cursor: default; }
+.wyred-picker-note { opacity: 0.6; font-size: 0.85em; }
+.wyred-picker-error { color: #f85149; font-size: 0.9em; }
+
+/* -------------------------------------------------------------- raw view */
+
+.wyred-raw {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85em;
+  min-height: 0;
+}
+.wyred-raw-head { display: flex; align-items: center; gap: 0.6rem; }
+.wyred-raw-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+}
+.wyred-raw-status {
+  font-size: 0.8em;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  opacity: 0.85;
+}
+.wyred-raw-status.is-ok { color: #3fb950; border-color: color-mix(in srgb, #3fb950 55%, transparent); }
+.wyred-raw-status.is-invalid, .wyred-raw-status.is-absent { color: #f85149; border-color: color-mix(in srgb, #f85149 55%, transparent); }
+.wyred-raw-banner {
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  line-height: 1.45;
+}
+.wyred-raw-banner.is-invalid {
+  border: 1px solid color-mix(in srgb, #f85149 60%, transparent);
+  background: color-mix(in srgb, #f85149 14%, transparent);
+}
+.wyred-raw-banner.is-invalid > strong { color: #f85149; }
+.wyred-raw-banner.is-absent {
+  border: 2px dashed color-mix(in srgb, #f85149 60%, transparent);
+  background: color-mix(in srgb, #f85149 8%, transparent);
+}
+.wyred-raw-banner.is-absent > strong { color: #f85149; }
+.wyred-raw-errors {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.92em;
+}
+.wyred-raw-errors code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border-radius: 4px;
+  padding: 0 0.25rem;
+}
+.wyred-raw-loading { opacity: 0.6; font-style: italic; }
+.wyred-raw-text {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  line-height: 1.45;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  white-space: pre;
+}

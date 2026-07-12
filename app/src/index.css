@@ -1,0 +1,15 @@
+/* App base styles. Desktop chrome styles live in @grythjs/desktop
+   (gryth-ui/packages/desktop/src/desktop.css); wyred view styles live in
+   @wyredjs/plugin-wyred (wyred.css). */
+:root {
+  font-family: system-ui, -apple-system, sans-serif;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}

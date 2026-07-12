@@ -1,0 +1,28 @@
+{
+  "name": "wyred-ui-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b ../tsconfig.app.json && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@grythjs/desktop": "workspace:*",
+    "@grythjs/plugin-api": "workspace:*",
+    "@owebeeone/grip-core": "workspace:*",
+    "@owebeeone/grip-react": "workspace:*",
+    "@wyredjs/artifacts": "workspace:*",
+    "@wyredjs/plugin-wyred": "workspace:*",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.9",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.1.0"
+  }
+}

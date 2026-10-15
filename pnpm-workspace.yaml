@@ -9,6 +9,7 @@ packages:
   - ../gryth-ui/packages/desktop
   - ../grip-core
   - ../grip-react
+  - ../glade-decl-ts
 
 # Singletons — one GripRegistry, one grip-react, one plugin-api per app
 # (GrythWyredUiDesignPlan §3.1). Force every resolution (including
@@ -17,6 +18,7 @@ overrides:
   "@owebeeone/grip-core": "workspace:*"
   "@owebeeone/grip-react": "workspace:*"
   "@grythjs/plugin-api": "workspace:*"
+  "@owebeeone/glade-decl": "workspace:*"
 
 # esbuild's postinstall links the platform binary vite/vitest run on.
 onlyBuiltDependencies:
